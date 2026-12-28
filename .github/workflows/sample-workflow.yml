@@ -5,11 +5,18 @@ jobs:
    runs-on: ubuntu-slim
    steps:
      - name: Display a message
-       run: echo "Hello. This is my first GitHub Workflow Demo message"
+       run: echo "Hello Build Job"
 
-  release:
-   needs: build
+  test:
+   needs: build 
    runs-on: ubuntu-slim
    steps:
      - name: Display a message
-       run: echo "Bye. This is my first GitHub Workflow Demo message"     
+       run: echo "Hello Test Job"
+
+  release:
+   needs: test
+   runs-on: ubuntu-slim
+   steps:
+     - name: Display a message
+       run: echo "Hello Release Job"
