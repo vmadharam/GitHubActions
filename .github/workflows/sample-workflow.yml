@@ -1,8 +1,14 @@
 name: sample workflow
-on: workflow_dispatch
+on: [push, workflow_dispatch]
 jobs:
   build:
    runs-on: ubuntu-slim
    steps:
      - name: Display a message
        run: echo "Hello. This is my first GitHub Workflow Demo message"
+
+  release:
+   runs-on: ubuntu-slim
+   steps:
+     - name: Display a message
+       run: echo "Bye. This is my first GitHub Workflow Demo message"     
