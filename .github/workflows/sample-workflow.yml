@@ -8,6 +8,7 @@ jobs:
        run: echo "Hello. This is my first GitHub Workflow Demo message"
 
   release:
+   needs: build
    runs-on: ubuntu-slim
    steps:
      - name: Display a message
