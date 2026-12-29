@@ -1,12 +1,12 @@
 name: sample workflow
-on: [push, workflow_dispatch]
+on: [workflow_dispatch]
 jobs:
   build:
    runs-on: ubuntu-slim
    steps:
-     - name: Display a message
-       run: echo "Hello Build Job"
-
+     - name: Checkout
+       uses: actions/checkout@v4
+       
   test:
    needs: build 
    runs-on: ubuntu-slim
